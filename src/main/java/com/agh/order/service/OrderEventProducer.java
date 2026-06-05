@@ -1,6 +1,6 @@
 package com.agh.order.service;
 
-import com.agh.order.model.OrderCreatedEvent;
+import com.myapp.events.OrderData;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +13,7 @@ public class OrderEventProducer {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void publishOrderCreated(OrderCreatedEvent event) {
+    public void publishOrderCreated(OrderData event) {
         kafkaTemplate.send("order-created", event);
     }
 }

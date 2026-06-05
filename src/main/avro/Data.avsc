@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "OrderData",
+  "namespace": "com.myapp.events",
+  "fields": [
+    { "name": "productId",  "type": "long" },
+    { "name": "userId",   "type": "long" },
+    { "name": "quantity",   "type": "int" },
+    { "name": "orderId",   "type": "long" },
+    { "name": "type",   "type": "string" },
+    { "name": "price",   "type": "double" }
+  ]
+}

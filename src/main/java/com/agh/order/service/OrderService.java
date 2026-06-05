@@ -2,9 +2,9 @@ package com.agh.order.service;
 
 
 import com.agh.order.entity.OrderInfo;
-import com.agh.order.model.OrderCreatedEvent;
 import com.agh.order.model.OrderStatus;
 import com.agh.order.repository.OrderRepository;
+import com.myapp.events.OrderData;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -22,13 +22,14 @@ public class OrderService {
     public OrderInfo placeOrder(OrderInfo order){
         OrderInfo save = orderRepository.save(order);
 
-        OrderCreatedEvent event = new OrderCreatedEvent();
-        event.setProductId(save.getProductId());
-        event.setUserId(save.getUserId());
-        event.setQuantity(save.getQuantity());
-        event.setOrderId(save.getOrderId());
-        event.setType("DEBIT");
-        event.setPrice(save.getPrice());
+        OrderData event = OrderData.newBuilder()
+                .setProductId(save.getProductId())
+                .setUserId(save.getUserId())
+                .setQuantity(save.getQuantity())
+                .setOrderId(save.getOrderId())
+                .setType("DEBIT")
+                .setPrice(save.getPrice())
+                .build();
 
         orderEventProducer.publishOrderCreated(event);
         return save;

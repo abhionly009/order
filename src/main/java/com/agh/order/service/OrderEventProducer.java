@@ -1,6 +1,6 @@
 package com.agh.order.service;
 
-import com.myapp.events.OrderData;
+import com.order.events.OrderData;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 

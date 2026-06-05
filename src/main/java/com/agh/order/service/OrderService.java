@@ -4,8 +4,10 @@ package com.agh.order.service;
 import com.agh.order.entity.OrderInfo;
 import com.agh.order.model.OrderStatus;
 import com.agh.order.repository.OrderRepository;
-import com.myapp.events.OrderData;
+import com.order.events.OrderData;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Service
 public class OrderService {
@@ -23,6 +25,7 @@ public class OrderService {
         OrderInfo save = orderRepository.save(order);
 
         OrderData event = OrderData.newBuilder()
+                .setEventId(UUID.randomUUID().toString())
                 .setProductId(save.getProductId())
                 .setUserId(save.getUserId())
                 .setQuantity(save.getQuantity())

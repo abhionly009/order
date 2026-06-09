@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,8 +28,12 @@ public class OrderController {
             @ApiResponse(responseCode = "400",description = "Few details are missing")
     })
     @PostMapping("/place")
-    public ResponseEntity<OrderResponse> createOrder(@RequestBody OrderInfo orderRequest){
+    public ResponseEntity<OrderResponse> createOrder(@RequestBody OrderInfo orderRequest,
+                                                     Authentication authentication
+                                                     ){
+        Long userId = (Long) authentication.getPrincipal();
 
+        orderRequest.setUserId(userId);
         OrderInfo placedOrder = orderService.placeOrder(orderRequest);
         OrderResponse orderResponse = new OrderResponse();
         orderResponse.mapToResponse(placedOrder);

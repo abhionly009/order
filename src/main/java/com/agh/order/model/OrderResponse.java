@@ -25,7 +25,6 @@ public class OrderResponse {
         this.setQuantity(order.getQuantity());
         this.setPrice(order.getPrice());
         this.setDiscount(order.getDiscount());
-
         double finalPrice = order.getPrice() - order.getDiscount();
         return this;
     }
